@@ -53,7 +53,12 @@ export default function Signup() {
     try {
       setLoading(true)
 
-      const data = await signUpUser(form)
+      const data = await signUpUser({
+        ...form,
+        fullName: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim()
+      })
 
       if (data.user && !data.session) {
         toast.success('Account created! Please verify your email.')
@@ -70,25 +75,25 @@ export default function Signup() {
   }
 
   const inputClass =
-    'w-full min-w-0 bg-transparent py-3 text-white outline-none placeholder:text-zinc-500'
+    'w-full min-w-0 bg-transparent py-3 text-zinc-900 caret-purple-600 outline-none placeholder:text-zinc-500 focus:outline-none'
 
   const wrapperClass =
-    'flex items-center gap-3 rounded-lg border border-zinc-700 bg-zinc-950 px-3 focus-within:border-purple-500'
+    'flex items-center gap-3 rounded-lg border border-zinc-300 bg-white px-3 focus-within:border-purple-500 focus-within:ring-1 focus-within:ring-purple-500'
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-7 shadow-xl">
+    <div className="min-h-screen bg-zinc-50 flex items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-7 shadow-xl">
 
         <div className="mb-7 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-purple-600 text-white">
             <UserPlus size={27} />
           </div>
 
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-zinc-900">
             Create Account
           </h1>
 
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-zinc-500">
             Join LapMob today
           </p>
         </div>
@@ -97,17 +102,20 @@ export default function Signup() {
 
           {/* Full Name */}
           <div>
-            <label className="mb-2 block text-sm text-zinc-300">
+            <label className="mb-2 block text-sm font-medium text-zinc-700">
               Full Name
             </label>
+
             <div className={wrapperClass}>
-              <User size={18} className="shrink-0 text-zinc-400" />
+              <User size={18} className="shrink-0 text-zinc-500" />
+
               <input
                 type="text"
                 name="fullName"
                 value={form.fullName}
                 onChange={handleChange}
                 placeholder="Enter your full name"
+                autoComplete="name"
                 required
                 className={inputClass}
               />
@@ -116,17 +124,20 @@ export default function Signup() {
 
           {/* Email */}
           <div>
-            <label className="mb-2 block text-sm text-zinc-300">
+            <label className="mb-2 block text-sm font-medium text-zinc-700">
               Email Address
             </label>
+
             <div className={wrapperClass}>
-              <Mail size={18} className="shrink-0 text-zinc-400" />
+              <Mail size={18} className="shrink-0 text-zinc-500" />
+
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
+                autoComplete="email"
                 required
                 className={inputClass}
               />
@@ -135,17 +146,22 @@ export default function Signup() {
 
           {/* Phone */}
           <div>
-            <label className="mb-2 block text-sm text-zinc-300">
+            <label className="mb-2 block text-sm font-medium text-zinc-700">
               Phone Number
             </label>
+
             <div className={wrapperClass}>
-              <Phone size={18} className="shrink-0 text-zinc-400" />
+              <Phone size={18} className="shrink-0 text-zinc-500" />
+
               <input
                 type="tel"
                 name="phone"
                 value={form.phone}
                 onChange={handleChange}
-                placeholder="Enter your phone number"
+                placeholder="03XXXXXXXXX"
+                autoComplete="tel"
+                inputMode="tel"
+                maxLength={20}
                 required
                 className={inputClass}
               />
@@ -154,28 +170,29 @@ export default function Signup() {
 
           {/* Password */}
           <div>
-            <label className="mb-2 block text-sm text-zinc-300">
+            <label className="mb-2 block text-sm font-medium text-zinc-700">
               Password
             </label>
+
             <div className={wrapperClass}>
-              <Lock size={18} className="shrink-0 text-zinc-400" />
+              <Lock size={18} className="shrink-0 text-zinc-500" />
 
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 value={form.password}
                 onChange={handleChange}
-                placeholder="Enter password (minimum 8 characters)"
+                placeholder="Minimum 8 characters"
                 minLength={8}
-                required
                 autoComplete="new-password"
+                required
                 className={inputClass}
               />
 
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="shrink-0 text-zinc-400 hover:text-white"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="shrink-0 text-zinc-500 hover:text-purple-600"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -185,11 +202,12 @@ export default function Signup() {
 
           {/* Confirm Password */}
           <div>
-            <label className="mb-2 block text-sm text-zinc-300">
+            <label className="mb-2 block text-sm font-medium text-zinc-700">
               Confirm Password
             </label>
+
             <div className={wrapperClass}>
-              <Lock size={18} className="shrink-0 text-zinc-400" />
+              <Lock size={18} className="shrink-0 text-zinc-500" />
 
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
@@ -197,22 +215,25 @@ export default function Signup() {
                 value={form.confirmPassword}
                 onChange={handleChange}
                 placeholder="Re-enter your password"
-                required
                 autoComplete="new-password"
+                required
                 className={inputClass}
               />
 
               <button
                 type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="shrink-0 text-zinc-400 hover:text-white"
+                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                className="shrink-0 text-zinc-500 hover:text-purple-600"
                 aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
               >
-                {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                {showConfirmPassword
+                  ? <EyeOff size={20} />
+                  : <Eye size={20} />}
               </button>
             </div>
           </div>
 
+          {/* Create Account */}
           <button
             type="submit"
             disabled={loading}
@@ -223,9 +244,12 @@ export default function Signup() {
 
         </form>
 
-        <p className="mt-6 text-center text-sm text-zinc-400">
+        <p className="mt-6 text-center text-sm text-zinc-500">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-purple-400 hover:text-purple-300">
+          <Link
+            to="/login"
+            className="font-semibold text-purple-600 hover:text-purple-700"
+          >
             Login
           </Link>
         </p>
